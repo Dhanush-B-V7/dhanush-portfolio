@@ -18,14 +18,18 @@
     .url-card strong { display:block; margin-bottom:2mm; }
     .url-card a { color:var(--blue); overflow-wrap:anywhere; }
     .caption { margin:0 0 4mm; color:var(--muted); }
-    .screen { display:block; width:100%; max-height:245mm; object-fit:contain; border:1px solid #dfe6ef; border-radius:2mm; }
-    .mobile-screen { display:block; width:150mm; margin:auto; max-height:245mm; object-fit:contain; border:1px solid #dfe6ef; border-radius:2mm; }
-    @page { size:A4 portrait; margin:0; }
+    .links-page { page:portrait; }
+    .desktop-page { width:297mm; min-height:210mm; padding:12mm 14mm; page:desktop; }
+    .mobile-page { page:portrait; }
+    .screen { display:block; width:100%; max-height:171mm; object-fit:contain; border:1px solid #dfe6ef; border-radius:2mm; image-rendering:auto; }
+    .mobile-screen { display:block; width:118mm; height:235mm; margin:auto; object-fit:contain; border:1px solid #dfe6ef; border-radius:2mm; image-rendering:auto; }
+    @page portrait { size:A4 portrait; margin:0; }
+    @page desktop { size:A4 landscape; margin:0; }
     @media print { body { background:#fff; } .page { margin:0; } }
   </style>
 </head>
 <body>
-  <section class="page">
+  <section class="page links-page">
     <div class="kicker">Portfolio Submission</div>
     <h1>Dhanush B.V</h1>
     <h2>B.Tech CSE (AI &amp; ML) Portfolio</h2>
@@ -34,16 +38,16 @@
       <div class="url-card"><strong>Live Portfolio Website</strong><a href="https://dhanush-portfolio-ashen-six.vercel.app/">https://dhanush-portfolio-ashen-six.vercel.app/</a></div>
     </div>
   </section>
-  <section class="page">
+  <section class="page desktop-page">
     <div class="kicker">Desktop Screenshot</div>
     <h2>Portfolio — Desktop View</h2>
     <p class="caption">Responsive full-page desktop preview</p>
     <img class="screen" src="screenshots/portfolio-desktop.png" alt="Desktop portfolio screenshot">
   </section>
-  <section class="page">
+  <section class="page mobile-page">
     <div class="kicker">Mobile Screenshot</div>
     <h2>Portfolio — Mobile View</h2>
-    <p class="caption">Responsive mobile preview with navigation open</p>
+    <p class="caption">Responsive mobile preview</p>
     <img class="mobile-screen" src="screenshots/portfolio-mobile.png" alt="Mobile portfolio screenshot">
   </section>
 </body>
