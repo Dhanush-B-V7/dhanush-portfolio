@@ -131,10 +131,16 @@ a {
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: 2.25rem;
   align-items: center;
   padding: 4.5rem 0 3.5rem;
+}
+
+.hero-content,
+.hero-panel {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .badge {
@@ -584,7 +590,7 @@ a {
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 3rem 0 2.25rem;
   }
 
