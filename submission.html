@@ -7,8 +7,9 @@
   <style>
     :root { --ink:#102033; --muted:#5d6b7b; --blue:#246bfd; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#eef2f7; }
-    .page { width:210mm; min-height:297mm; margin:0 auto 12mm; padding:18mm 16mm; background:#fff; page-break-after:always; }
+    html, body { margin:0; width:100%; min-height:100%; }
+    body { font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#eef2f7; }
+    .page { width:210mm; height:297mm; margin:0 auto 12mm; padding:18mm 16mm; background:#fff; page-break-after:always; }
     .page:last-child { page-break-after:auto; }
     h1 { margin:0 0 6mm; font-size:28pt; }
     h2 { margin:0 0 5mm; font-size:20pt; }
@@ -17,12 +18,11 @@
     .url-card { border:1px solid #dfe6ef; border-radius:3mm; padding:5mm; }
     .url-card strong { display:block; margin-bottom:2mm; }
     .url-card a { color:var(--blue); overflow-wrap:anywhere; }
-    .caption { margin:0 0 4mm; color:var(--muted); }
     .links-page { page:portrait; }
-    .desktop-page { width:297mm; min-height:210mm; padding:12mm 14mm; page:desktop; }
-    .mobile-page { page:portrait; }
-    .screen { display:block; width:100%; max-height:171mm; object-fit:contain; border:1px solid #dfe6ef; border-radius:2mm; image-rendering:auto; }
-    .mobile-screen { display:block; width:118mm; height:235mm; margin:auto; object-fit:contain; border:1px solid #dfe6ef; border-radius:2mm; image-rendering:auto; }
+    .desktop-page { width:297mm; height:210mm; padding:0; overflow:hidden; page:desktop; }
+    .mobile-page { width:210mm; height:297mm; padding:0; overflow:hidden; page:portrait; }
+    .screen { display:block; width:297mm; height:210mm; object-fit:contain; }
+    .mobile-screen { display:block; width:210mm; height:297mm; object-fit:contain; }
     @page portrait { size:A4 portrait; margin:0; }
     @page desktop { size:A4 landscape; margin:0; }
     @media print { body { background:#fff; } .page { margin:0; } }
@@ -39,15 +39,9 @@
     </div>
   </section>
   <section class="page desktop-page">
-    <div class="kicker">Desktop Screenshot</div>
-    <h2>Portfolio — Desktop View</h2>
-    <p class="caption">Responsive full-page desktop preview</p>
     <img class="screen" src="screenshots/portfolio-desktop.png" alt="Desktop portfolio screenshot">
   </section>
   <section class="page mobile-page">
-    <div class="kicker">Mobile Screenshot</div>
-    <h2>Portfolio — Mobile View</h2>
-    <p class="caption">Responsive mobile preview</p>
     <img class="mobile-screen" src="screenshots/portfolio-mobile.png" alt="Mobile portfolio screenshot">
   </section>
 </body>
